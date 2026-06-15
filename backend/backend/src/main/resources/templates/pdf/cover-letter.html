@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Cover Letter</title>
+    <style>
+        @page { margin: 25mm 20mm; }
+        body { font-family: 'Helvetica', 'Arial', sans-serif; font-size: 11pt; color: #333; line-height: 1.6; }
+        p { margin-bottom: 8pt; }
+    </style>
+</head>
+<body>
+    <pre th:text="${content}" style="font-family: inherit; white-space: pre-wrap; margin: 0;">content</pre>
+</body>
+</html>

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Maven wrapper - downloads Maven if not available
+if command -v mvn &> /dev/null; then
+  exec mvn "$@"
+else
+  echo "Maven not found. Install Maven or use: mvn spring-boot:run"
+  echo "See: https://maven.apache.org/install.html"
+  exit 1
+fi

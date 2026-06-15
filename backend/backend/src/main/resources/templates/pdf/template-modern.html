@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Resume</title>
+    <style>
+        @page { 
+            margin: 15mm 20mm;
+            size: letter;
+        }
+        body { 
+            font-family: 'Helvetica', 'Arial', sans-serif; 
+            font-size: 10.5pt; 
+            color: #1a202c; 
+            line-height: 1.6; 
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 { 
+            font-size: 26pt; 
+            color: #2b6cb0; 
+            margin: 0 0 5px 0; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .contact { 
+            font-size: 10pt; 
+            color: #4a5568; 
+            margin-bottom: 10px;
+        }
+        h2 { 
+            font-size: 13pt; 
+            color: #2b6cb0; 
+            border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 4px; 
+            margin-top: 18px; 
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .content { 
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 th:text="${resume.fullName}">Name</h1>
+        <div class="contact" th:if="${resume.email} or ${resume.phone}">
+            <span th:if="${resume.email}" th:text="${resume.email}"></span>
+            <span th:if="${resume.email} and ${resume.phone}"> | </span>
+            <span th:if="${resume.phone}" th:text="${resume.phone}"></span>
+        </div>
+    </div>
+
+    <div th:if="${resume.summary}">
+        <h2>Professional Summary</h2>
+        <div class="content" th:utext="${#strings.replace(resume.summary, '&#10;', '&lt;br/&gt;')}">summary</div>
+    </div>
+
+    <div th:if="${resume.skills}">
+        <h2>Skills</h2>
+        <div class="content" th:utext="${#strings.replace(resume.skills, '&#10;', '&lt;br/&gt;')}">skills</div>
+    </div>
+
+    <div th:if="${resume.workExperience}">
+        <h2>Experience</h2>
+        <div class="content" th:utext="${#strings.replace(resume.workExperience, '&#10;', '&lt;br/&gt;')}">experience</div>
+    </div>
+
+    <div th:if="${resume.education}">
+        <h2>Education</h2>
+        <div class="content" th:utext="${#strings.replace(resume.education, '&#10;', '&lt;br/&gt;')}">education</div>
+    </div>
+
+    <div th:if="${resume.certifications}">
+        <h2>Certifications</h2>
+        <div class="content" th:utext="${#strings.replace(resume.certifications, '&#10;', '&lt;br/&gt;')}">certifications</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: resume-builder
+  datasource:
+    url: jdbc:postgresql://localhost:5432/resume_builder
+    username: app
+    password: localdev
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+
+app:
+  jwt:
+    secret: "my-secret-key-for-resume-builder-local-dev-change-in-production"
+    expiration-ms: 86400000
+  ollama:
+    url: http://localhost:11434
+    model: qwen2.5:7b
+    timeout: 120
+  storage:
+    upload-dir: ../data/uploads
+    export-dir: ../data/exports
+
+logging:
+  level:
+    com.resumebuilder: DEBUG
+    org.springframework.security: INFO
